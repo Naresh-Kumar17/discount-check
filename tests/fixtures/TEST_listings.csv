@@ -1,0 +1,4 @@
+listing_id,store,category,url,variant,pack_qty,pack_unit,added_on
+TEST1,TESTshop,shoes,https://example.invalid/TEST1,41,,,2026-01-01
+TEST2,TESTshop,shoes,https://example.invalid/TEST2,42,,,2026-01-01
+TEST3,TESTshop,shoes,https://example.invalid/TEST3,43,,,2026-01-03

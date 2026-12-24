@@ -1,0 +1,4 @@
+listing_id,checked_at,name,seller,sale_price,original_price,status,error
+TEST1,2026-01-04T08:00:00+05:00,TEST A2,,0,,parse_error,TEST invalid price
+TEST1,2026-01-04T09:00:00+05:00,TEST A2,,10,,ok,
+TEST3,2026-01-04T08:00:00+05:00,,,,,parse_error,ConnectionError
