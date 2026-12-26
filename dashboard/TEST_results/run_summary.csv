@@ -1,0 +1,2 @@
+first_date,last_date,last_updated,checks_recorded,checks_expected,coverage_rate,is_test_data
+2026-01-01,2026-02-03,2026-02-03T12:00:00+05:00,3648,3672,0.9934640522875816993464052288,1
