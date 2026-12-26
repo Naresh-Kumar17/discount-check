@@ -3,32 +3,35 @@
 Tool: Streamlit. Charts: Plotly. Language: simple English. Desktop first, readable on a phone.
 
 ## Layout
-Sidebar with page links and filters: category, store, date range (for the price chart and daily views only), price range (Under Rs 1,000; Rs 1,000 to 3,000; Above Rs 3,000, using the latest sale price).
+Sidebar filters: category, store, date range (price chart and daily views only) and price range. Use latest_sale_price from listing_summary.csv. Groups are under Rs 1,000, Rs 1,000 through Rs 3,000 inclusive, above Rs 3,000 and unknown price.
 
-Every page shows the data period and "last updated" at the top.
+Every page shows first_date, last_date and last_updated from run_summary.csv. Use the time of the latest check, even after a rebuild.
 
-Category and price range totals on screen are counted from listing_summary.csv. Summaries cover the whole tracked period.
+Read only the four result CSVs. Use fixed at 10 percentage points on pages 1–3. No method selector. Show both methods on page 4.
+
+Summaries cover the full tracked period. Use category_summary.csv for unfiltered category results. For filtered groups count the existing listing verdicts in listing_summary.csv. Count 1 as positive and both 0 and 1 as eligible. Exclude blanks. Never recompute normal prices or verdicts. Compare rates using exact counts before display rounding.
 
 ## Page 1: Overview
 1. Title: Are these discounts real?
 2. One sentence with the main answer, built from the data. Example format: "[Category] had the highest share of overstated discounts: X of Y listings."
-3. Three cards, one per category: rate, "X of Y listings".
+3. Three cards showing total, eligible and always-on-sale counts. For qualifying categories show the fixed rate and "X of Y eligible listings".
 4. Bar chart of overstated rate by category, axis from 0 to 100%.
 5. Short note: "Covers only the listings and dates tracked."
 
-If two categories tie, say so. If a category has under 30 eligible listings, show "Not enough data" and leave it out of the ranking.
+If categories tie, say so. A listing needs 3 eligible days for the method. With fewer than 30 eligible listings in a category after filtering, show counts and "Not enough data". Omit its rate, bar and rank. With no qualifying categories, show no winner. With only one, show its result without claiming it beats other categories.
 
 ## Page 2: Listings
-Table: name (link to store), category, store, days recorded, eligible days, overstated days, always on sale.
+Table: name (link to store), category, store, latest valid price and its date, days recorded, eligible days, overstated days, fixed verdict and always on sale. Show "Unknown" for empty verdicts. Keep day counts visible even below 3 eligible days.
 Sort by any column. Search by name. Download as CSV.
 
 ## Page 3: Price history
-Pick one listing. Line chart of sale price, original price and normal price. Mark overstated days. Show gaps for missing days; do not connect them.
+Pick one listing. Plot valid sale prices, available original prices and the fixed normal price during runs. Mark fixed overstated days. Break lines at missing or unusable prices and between runs for the fixed line. Keep a valid sale price visible when original is below sale, mark the discount unknown and explain any run gap. Never draw an unknown fixed price.
 
 ## Page 4: Method and limits
-- The rules from prd.md section 7 in plain words, with one example.
+- Explain prd.md section 7 with the genuine 20-day TEST sale. Explain the 10-of-14 history rule, the eighth consecutive unknown day and the 3-day listing minimum.
+- Compare fixed (main) and rolling side by side at 5, 10 and 20 points. Show each method's own eligible and overstated listing counts. Apply the 30-listing display minimum separately. Explain that different listings may qualify.
 - How listings were chosen.
-- Data coverage: percent of checks recorded.
+- Show overall coverage from run_summary.csv with recorded and expected counts. Explain that out-of-stock checks count for coverage but cannot supply a valid price.
 - Limits: short period, few stores, delivery and vouchers ignored, no claim about intent.
 
 ## States
@@ -36,9 +39,12 @@ Pick one listing. Line chart of sale price, original price and normal price. Mar
 |---|---|
 | No result files | "No results yet. Run the analysis first." |
 | Filter gives nothing | "No listings match these filters." |
-| Under 14 days of data | "Still collecting history. Discounts can't be judged yet." |
-| Test data | Red banner: "TEST DATA. Not real prices." |
-| Latest data over 2 days old | "Data may be out of date." |
+| No confirmed discounts in the selection | "No confirmed discounts yet." |
+| Discounts observed but no fixed eligible days | "No usable pre-sale price history for these discounts." |
+| Discounts observed but no rolling eligible days (Method page) | "Not enough rolling price history for these discounts." |
+| Listing has fewer than 3 eligible days for a method | "Unknown. At least 3 eligible days are needed." |
+| run_summary.csv has is_test_data = 1 | Red banner on every page: "TEST DATA. Not real prices." |
+| last_updated over 2 days old | "Data may be out of date." |
 
 ## Style
 - One main color, plus red only for overstated items.
