@@ -14,3 +14,5 @@ secrets/
 credentials.*
 data/discounts.db
 data/discounts.db-*
+data/raw/
+data/results/*.csv
